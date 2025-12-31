@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>blue hour</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue1: #0b1d3a;
+      --blue2: #132c55;
+      --blue3: #1c3d73;
+      --blue7: #4f78c8;
+      --blue8: #6fa3ff;
+      --white: #f5f7fb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(180deg, var(--blue1), var(--blue3));
+      color: var(--white);
+      overflow: hidden;
+    }
+
+    section {
+      height: 100vh;
+      width: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    section.active {
+      display: flex;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      opacity: 0.95;
+    }
+
+    .box {
+      margin-top: 28px;
+      padding: 12px 18px;
+      border: 1px solid var(--white);
+      display: inline-block;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .tiny-heart {
+      position: absolute;
+      font-size: 8px;
+      animation: float 6s linear infinite;
+      opacity: 0.6;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+
+    .choices {
+      margin-top: 30px;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .heart-pop {
+      position: absolute;
+      font-size: 10px;
+      animation: pop 1.2s ease-out forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.2); opacity: 1; }
+      100% { transform: scale(1.4) translateY(-20px); opacity: 0; }
+    }
+
+    .music-btn {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      border: 1px solid white;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- MUSIC -->
+<iframe id="music" width="0" height="0"
+  src="https://music.youtube.com/embed/nyuo9-OjNNg?autoplay=1&loop=1"
+  allow="autoplay">
+</iframe>
+<div class="music-btn" onclick="playMusic()">Play music</div>
+
+<!-- PAGE 1 -->
+<section id="page1" class="active">
+  <div>
+    <h1>Happyy New year???!!</h1>
+    <p>Oh and I still love you. I will continue to.</p>
+
+    <div class="box" onclick="goTo(2)">A love letter ahead →</div>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+  <div style="max-width:620px;">
+    <p>
+      <strong>Love,</strong><br><br>
+
+      I don’t even know how to start this letter…<br>
+      So, here I am.<br><br>
+
+      I am genuinely grateful for you.  
+      I don’t know how to explain it properly, but I’ve been so much happier since you entered my life.<br><br>
+
+      Last year, I was wishing you.  
+      This year, I <strong>have</strong> you.  
+      What more could I ever ask for?  
+      Bas saath reh jaana… bahut logo ko galat prove karna hai.<br><br>
+
+      Every time I end up without you, you’re still always in my mind.  
+      I may not love you the way you deserve — because you deserve <strong>wayyyy more</strong>, aadiii…  
+      but I can assure you: I will always choose you. Over anyone. Over anything. No matter what.<br><br>
+
+      I love you. And I will always do.
+    </p>
+
+    <div class="box" onclick="goTo(3)">→</div>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+  <div>
+    <p style="font-family:Playfair Display; font-size:1.4rem;">
+      You will always matter to me, aadi!! 💗
+    </p>
+    <p style="margin-top:12px;">
+      Are you willing to spend the 2026 as well as uske aage ki life with me..
+    </p>
+
+    <div class="choices">
+      <div class="box" onclick="popHearts(event)">Yesss</div>
+      <div class="box" onclick="popHearts(event)">Obvv Yess Dumbo</div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function goTo(n) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById('page' + n).classList.add('active');
+  }
+
+  function popHearts(e) {
+    for (let i = 0; i < 5; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart-pop';
+      heart.innerText = '💙';
+      heart.style.left = e.clientX + (Math.random()*20-10) + 'px';
+      heart.style.top = e.clientY + (Math.random()*20-10) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 1200);
+    }
+  }
+
+  function playMusic() {
+    document.getElementById('music').src += '';
+  }
+
+  // Backup music button
+  setTimeout(() => {
+    document.querySelector('.music-btn').style.display = 'block';
+  }, 3000);
+</script>
+
+</body>
+</html>
